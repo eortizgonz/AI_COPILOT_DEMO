@@ -1,0 +1,43 @@
+:root { font-family: Inter, Arial, sans-serif; color: #172033; background: #f5f7fb; }
+body { margin: 0; }
+header { background: linear-gradient(135deg, #172033, #28456f); color: white; padding: 44px 7vw; }
+h1 { margin: 4px 0 8px; font-size: clamp(30px, 6vw, 46px); }
+h2 { margin: 0 0 8px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; opacity: .8; font-weight: 700; }
+.eyebrow.dark { color: #28456f; opacity: 1; margin: 0 0 4px; }
+main { padding: 28px 7vw 60px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 16px; margin-top: -54px; }
+.card, .sim-card { background: white; border-radius: 18px; padding: 22px; box-shadow: 0 16px 30px rgba(23,32,51,.12); }
+.card span, .sim-card span { display: block; color: #667085; margin-bottom: 8px; }
+.card strong { font-size: 28px; }
+.sim-card strong { display: block; font-size: 16px; margin-bottom: 12px; word-break: break-word; }
+.chat-panel, .table-section, .simulator-panel { background: white; border-radius: 22px; padding: 24px; margin-top: 24px; box-shadow: 0 10px 24px rgba(23,32,51,.08); }
+.examples { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.examples button, form button, .download, .source-pill button, .sim-card button { border: 0; border-radius: 999px; padding: 10px 14px; background: #e9eef7; cursor: pointer; color: #172033; text-decoration: none; font-weight: 600; }
+form button, .sim-card button { background: #28456f; color: white; }
+.download { display: inline-block; }
+.chat { min-height: 220px; background: #f8fafc; border-radius: 16px; padding: 16px; overflow-y: auto; }
+.bot, .user { max-width: 78%; padding: 12px 14px; margin: 8px 0; border-radius: 14px; white-space: pre-wrap; line-height: 1.45; }
+.bot { background: #ffffff; border: 1px solid #e5e7eb; }
+.user { background: #28456f; color: white; margin-left: auto; }
+form { display: flex; gap: 10px; margin-top: 16px; }
+input { flex: 1; border: 1px solid #d0d5dd; border-radius: 999px; padding: 12px 16px; font-size: 15px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 720px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eaecf0; }
+th { color: #475467; background: #f8fafc; }
+.source-pill { margin: 0.3rem 0 1rem; font-size: 0.95rem; opacity: 0.95; }
+.source-pill button { margin: 0.25rem 0.3rem 0.25rem 0; border: 1px solid rgba(255,255,255,.35); }
+.sim-grid { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 14px; margin-top: 18px; }
+.sim-output { background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 16px; overflow: auto; max-height: 340px; margin-top: 18px; font-size: 13px; }
+.status { border-radius: 999px; padding: 4px 8px; font-size: 12px; font-weight: 700; background: #eef2ff; }
+.status.hold { background: #fff1f2; }
+.status.in_process { background: #ecfdf3; }
+.status.released { background: #eff6ff; }
+@media (max-width: 1050px) { .sim-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 850px) { .cards { grid-template-columns: 1fr 1fr; } form { flex-direction: column; } .bot, .user { max-width: 92%; } }
+@media (max-width: 560px) { header { padding: 32px 5vw; } main { padding: 22px 5vw 44px; } .cards, .sim-grid { grid-template-columns: 1fr; } .chat-panel, .table-section, .simulator-panel { padding: 18px; border-radius: 18px; } .examples button, form button, .download, .sim-card button { width: 100%; } input { border-radius: 14px; } }
+.cloud-pill { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.cloud-pill a { color: white; font-weight: 700; }
+code { background: #eef2ff; padding: 2px 6px; border-radius: 6px; }
+header code { background: rgba(255,255,255,.18); color: white; }

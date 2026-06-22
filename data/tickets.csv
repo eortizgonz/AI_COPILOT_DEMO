@@ -1,0 +1,4 @@
+ticket_id,line,priority,symptom,status,suggested_action
+TCK-1001,L2 Mezcla,Alta,Temperatura inestable en tanque M2,Abierto,"Verificar sensor PT-204, calibracion y conexion del PLC."
+TCK-1002,L3 Llenado,Alta,Bomba dosificadora pierde caudal,Abierto,"Revisar filtro, sello mecanico y curva de caudal."
+TCK-1003,L1 Empaque,Media,Atascos recurrentes de carton,En progreso,"Ajustar guias laterales, presion de alimentador y revisar lote de carton."

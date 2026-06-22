@@ -1,0 +1,5 @@
+sfc,order_id,line,resource,status,current_step,operator,hold_reason,last_update
+SFC-9001001,PO-450001,L2 Mezcla,MIX-204,ACTIVE,MEZCLA,Operador A,,2026-06-19 10:32
+SFC-9001002,PO-450002,L3 Llenado,FIL-301,ACTIVE,LLENADO,Operador B,,2026-06-19 10:35
+SFC-9001003,PO-450003,L1 Empaque,PKG-110,QUEUE,EMPAQUE,Operador C,,2026-06-19 10:28
+SFC-9001004,PO-450004,L4 Etiquetado,LBL-402,HOLD,ETIQUETADO,Operador D,Falla sensor etiqueta,2026-06-19 10:20

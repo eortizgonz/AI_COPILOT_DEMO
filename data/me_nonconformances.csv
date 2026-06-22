@@ -1,0 +1,4 @@
+nc_id,sfc,order_id,line,defect,quantity,disposition,status
+NC-7001,SFC-9001002,PO-450002,L3 Llenado,Sobrellenado,52,Recalibrar dosificador,OPEN
+NC-7002,SFC-9001001,PO-450001,L2 Mezcla,Temperatura fuera de rango,31,Retener lote y validar sensor,OPEN
+NC-7003,SFC-9001004,PO-450004,L4 Etiquetado,Etiqueta desalineada,44,Ajustar sensor y revalidar,OPEN

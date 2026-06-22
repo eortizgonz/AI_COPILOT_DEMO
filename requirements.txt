@@ -1,0 +1,2 @@
+# No external dependencies required for the simple demo.
+# Python 3.10+ recommended.

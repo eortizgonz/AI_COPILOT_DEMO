@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manufacturing AI Copilot Demo + Simulador MII/ME</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Demo funcional</p>
+      <h1>Manufacturing AI Copilot Demo</h1>
+      <p class="source-pill">Fuente de datos: <strong>{{ data_source }}</strong> <button id="miiStatusBtn" type="button">Probar conexión MII</button> <button id="simStatusBtn" type="button">Probar simulador MII/ME</button></p>
+      <p>Copiloto para produccion, SAP MII simulado, SAP ME simulado, paradas, scrap, turnos, reportes, documentacion tecnica y tickets.</p>
+      <p class="cloud-pill">Modo nube listo · Puerto {{ app_port }} · <a href="/health">Health check</a> · <a href="/cloud/info">Cloud info</a></p>
+    </div>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><span>Produccion</span><strong>{{ production }}/{{ planned }}</strong></div>
+      <div class="card"><span>OEE promedio</span><strong>{{ oee }}</strong></div>
+      <div class="card"><span>Downtime</span><strong>{{ downtime }} min</strong></div>
+      <div class="card"><span>Scrap</span><strong>{{ scrap }}</strong></div>
+    </section>
+
+    <section class="simulator-panel">
+      <div>
+        <p class="eyebrow dark">Simuladores locales</p>
+        <h2>SAP MII + SAP ME Simulator</h2>
+        <p>Estos endpoints viven dentro de la misma app. En nube funcionan con la misma URL publica, por ejemplo <code>/XMII/Illuminator</code> y <code>/ME/api/production-orders</code>, sin conectarse a SAP real.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-card"><span>MII Producción</span><strong>/XMII/Illuminator</strong><button data-sim="miiProduction">Ver datos</button></div>
+        <div class="sim-card"><span>MII Tickets</span><strong>QueryTemplate Tickets</strong><button data-sim="miiTickets">Ver datos</button></div>
+        <div class="sim-card"><span>ME Órdenes</span><strong>{{ me_orders }} órdenes</strong><button data-sim="meOrders">Ver datos</button></div>
+        <div class="sim-card"><span>ME SFC / Holds</span><strong>{{ me_holds }} hold</strong><button data-sim="meSfc">Ver datos</button></div>
+        <div class="sim-card"><span>ME No conformidades</span><strong>{{ me_nc }} abiertas</strong><button data-sim="meNc">Ver datos</button></div>
+      </div>
+      <pre id="simOutput" class="sim-output">Presiona un botón para ver la respuesta JSON simulada.</pre>
+    </section>
+
+    <section class="chat-panel">
+      <div class="examples">
+        <button>¿Qué línea tuvo menor rendimiento?</button>
+        <button>¿Cuál fue la principal causa de parada?</button>
+        <button>¿Dónde hubo más scrap?</button>
+        <button>Resumir turno A</button>
+        <button>Sugerir acciones correctivas</button>
+        <button>Generar reporte diario</button>
+        <button>Consultar SOP L3 bomba dosificadora</button>
+        <button>Ayudar a resolver ticket TCK-1001</button>
+        <button>Resumen SAP ME</button>
+      </div>
+      <div id="chat" class="chat">
+        <div class="bot">Hola, soy el Manufacturing AI Copilot. Hazme una pregunta de produccion, MII o ME.</div>
+      </div>
+      <form id="askForm">
+        <input id="question" placeholder="Escribe una pregunta..." autocomplete="off">
+        <button type="submit">Preguntar</button>
+        <a href="/report" class="download">Descargar reporte</a>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>Datos de producción</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Turno</th><th>Linea</th><th>Plan</th><th>Real</th><th>Downtime</th><th>Scrap</th><th>OEE</th></tr></thead>
+          <tbody id="dataRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <h2>SAP ME simulado: órdenes y SFC</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Orden</th><th>Material</th><th>Línea</th><th>Operación</th><th>Estado</th><th>Plan</th><th>Completado</th><th>Scrap</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    window.PRODUCTION_ROWS = {{ rows_json }};
+    window.ME_ORDERS = {{ orders_json }};
+    window.ME_SFC = {{ sfc_json }};
+    window.ME_NC = {{ nc_json }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

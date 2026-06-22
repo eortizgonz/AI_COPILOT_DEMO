@@ -1,0 +1,5 @@
+order_id,material,material_desc,line,operation,status,planned_qty,completed_qty,scrap_qty,start_time,due_time
+PO-450001,MAT-1001,Detergente Liquido 1L,L2 Mezcla,MEZCLA,IN_PROCESS,5000,4200,95,2026-06-19 06:00,2026-06-19 14:00
+PO-450002,MAT-1001,Detergente Liquido 1L,L3 Llenado,LLENADO,IN_PROCESS,5000,3890,130,2026-06-19 07:00,2026-06-19 15:00
+PO-450003,MAT-2005,Suavizante 900ml,L1 Empaque,EMPAQUE,RELEASED,3000,1850,65,2026-06-19 08:00,2026-06-19 16:00
+PO-450004,MAT-3002,Limpiador Multiuso,L4 Etiquetado,ETIQUETADO,HOLD,2500,1800,55,2026-06-19 09:00,2026-06-19 17:00

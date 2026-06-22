@@ -1,0 +1,10 @@
+date,shift,line,planned_units,actual_units,runtime_min,downtime_min,main_stop_cause,scrap_units,scrap_cause,oee
+2026-06-17,A,L1 Empaque,5200,4940,420,55,Cambio de formato,110,Sello defectuoso,0.82
+2026-06-17,A,L2 Mezcla,4800,4320,390,88,Falla sensor temperatura,145,Humedad fuera de especificacion,0.74
+2026-06-17,A,L3 Llenado,6100,5850,430,36,Microparadas por boquilla,96,Sobrellenado,0.86
+2026-06-17,B,L1 Empaque,5400,4990,405,72,Atasco de carton,132,Etiqueta mal posicionada,0.79
+2026-06-17,B,L2 Mezcla,5000,4550,402,64,Limpieza no planificada,118,Variacion de viscosidad,0.78
+2026-06-17,B,L3 Llenado,6200,5700,410,81,Falla bomba dosificadora,210,Sobrellenado,0.73
+2026-06-16,A,L1 Empaque,5200,5060,430,42,Atasco de carton,105,Etiqueta mal posicionada,0.85
+2026-06-16,A,L2 Mezcla,4800,4680,435,28,Ajuste de receta,76,Humedad fuera de especificacion,0.88
+2026-06-16,A,L3 Llenado,6100,5930,440,25,Microparadas por boquilla,87,Sobrellenado,0.89

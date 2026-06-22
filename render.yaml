@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: manufacturing-ai-copilot-demo
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    healthCheckPath: /health
+    envVars:
+      - key: APP_HOST
+        value: 0.0.0.0
+      - key: MII_ENABLED
+        value: true
+      - key: MII_USER
+        value: demo
+      - key: MII_PASSWORD
+        value: demo
+      - key: MII_VERIFY_SSL
+        value: false
